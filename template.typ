@@ -28,8 +28,9 @@
   email: "jake@su.edu",
   linkedin: "linkedin.com/in/jake",
   site: "github.com/jake",
+  photo: none,
 ) = {
-  align(center,
+  let info = align(center,
     block[
       #name_header(name) \
       #phone |
@@ -38,6 +39,20 @@
       #link("https://" + site)[#site]
     ]
   )
+  if photo == none {
+    info
+  } else {
+    let size = 0.9in
+    grid(
+      columns: (size, 1fr, size),
+      column-gutter: 6pt,
+      align: horizon,
+      [],
+      info,
+      box(clip: true, radius: 4pt,
+        image(photo, width: size, height: size, fit: "cover")),
+    )
+  }
   v(5pt)
 }
 
@@ -103,7 +118,12 @@
 ) = {
   set block(above: 0.7em, below: 1em)
   pad(left: 1em, right: 0.5em, box[
-    *#name* | _#skills _ #h(1fr) #date
+    #grid(
+      columns: (1fr, auto),
+      column-gutter: 8pt,
+      [*#name* | _#skills _],
+      align(right, date),
+    )
     #list(..points)
   ])
 }
